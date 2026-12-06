@@ -22,7 +22,7 @@ Die Demo zeigt, wie viel das im Modell bringt, wo es aufhört und was es kostet,
 
 Drei Brücken, sechs Blöcke mit je einem Stapelkran, je Brücke 500 Container, ein gemeinsamer Pool von Fahrzeugen; nur Laden. Anlage, Zeiten und Abläufe
 sind die des ersten Stücks mit dessen Standardwerten (Übergabeplätze je Block: 4 oder 8). Fahrzeuge werden nach der Zählregel zugeteilt (Brücke mit den wenigsten Containern unterwegs).
-Beim Laden darf eine Brücke höchstens 4 Container voraus bestellt haben (Auftragsfenster).
+Beim Laden darf eine Brücke höchstens 4 Container voraus einem Fahrzeug zugeteilt haben (Auftragsfenster); Vorab-Aufträge des Krans kommen darüber hinaus.
 
 | Bauart | Übergabe am Block | Vorab möglich? |
 |---|---|---|
@@ -64,8 +64,8 @@ Unterschied und mindestens 2 Standardfehler. Wo zwei Zahlen stehen: ohne / mit B
   ist deutlich.
 * **Der Gewinn ist bei 2 Fahrzeugen je Brücke größer als bei 6**, nicht umgekehrt (vor der Messung war das Gegenteil erwartet worden): Wo die
   Fahrzeuge knapp sind, bringt Vorab am meisten.
-* **Ohne Vorab liegen die Bauarten nah beieinander:** mit 4 und mit 6 Fahrzeugen je Brücke 28,9 / 28,5 / 28,5 (Rahmen / Straddle / ATT ohne Rahmen,
-  ohne Stillstände).
+* **Ohne Vorab liegen die Bauarten bei 4 und 6 Fahrzeugen je Brücke und 4 Plätzen nah beieinander:** mit 4 und mit 6 Fahrzeugen je Brücke 28,9 / 28,5 / 28,5 (Rahmen / Straddle / ATT ohne Rahmen,
+  ohne Stillstände); Straddle und ATT liegen dabei 1,5 bis 1,7 % unter dem Rahmen (ohne und mit Stillstände). Bei 2 und 3 Fahrzeugen je Brücke liegt der Straddle 6 bis 8 % über dem Rahmen.
 
 **Wo hört es auf?** Umschlag als Anteil der Brückengrenze, Mittel über die Fahrzeugzahlen und beide Stillstandsstufen:
 
@@ -77,7 +77,8 @@ Unterschied und mindestens 2 Standardfehler. Wo zwei Zahlen stehen: ohne / mit B
 | Straddle, 8 Plätze | 69 % | 77 % | 82 % | 87 % | 93 % | 95 % |
 
 Bei 4 und 6 Fahrzeugen je Brücke und 4 Plätzen ist Vorlauf 16 nicht erkennbar besser als Vorlauf 8. Gleichzeitig erreicht die größte Belegung der Plätze eines
-Blocks bei Vorlauf 4 und mehr im Mittel 4,0 von 4 (Tabelle unten); mit 8 Plätzen steigt der Anteil an der Brückengrenze bis Vorlauf 16 weiter.
+Blocks bei 4 Plätzen und Vorlauf 4 und mehr in allen vorgerechneten Läufen 4 von 4 (alle Fahrzeugzahlen, beide Bauarten, ohne und mit Stillstände; Tabelle unten für einen Fall); mit 8 Plätzen steigt der Anteil an der Brückengrenze bis Vorlauf 16 weiter.
+Ob die Plätze das Abflachen verursachen, ist nicht untersucht.
 
 **Was sich am Block ändert** (Rahmen, 4 Fahrzeuge je Brücke, ohne Stillstände, 4 Plätze):
 
@@ -91,8 +92,8 @@ Blocks bei Vorlauf 4 und mehr im Mittel 4,0 von 4 (Tabelle unten); mit 8 Plätze
 | 16 | 81 % | 47 s | 4,0 |
 
 **Spart Vorab Fahrzeuge?** Rahmen: ohne Vorab mit 6 Fahrzeugen je Brücke 28,9, mit 2 Fahrzeugen und Vorlauf 2 28,8. Straddle: ohne Vorab mit 6 Fahrzeugen je
-Brücke 28,5, mit 2 Fahrzeugen und Vorlauf 1 28,5 (ohne Stillstände, 4 Plätze; Schwelle: mindestens 99 % des Werts mit 6 Fahrzeugen ohne Vorab). Ohne Vorab genügen dafür schon 4 Fahrzeuge je Brücke beim Rahmen
-und 3 beim Straddle; gegen diese kleinste ausreichende Flotte spart Vorab beim Rahmen 2 Fahrzeuge je Brücke, beim Straddle 1.
+Brücke 28,5, mit 2 Fahrzeugen und Vorlauf 1 28,5 (ohne Stillstände, 4 Plätze; Schwelle: mindestens 99 % des Werts mit 6 Fahrzeugen ohne Vorab; die Schwelle ist eine Setzung, verglichen sind nur die Flotten 2, 3, 4 und 6). Ohne Vorab genügen dafür schon 4 Fahrzeuge je Brücke beim Rahmen
+und 3 beim Straddle (dort mit 99,1 % knapp über der Schwelle); gegen diese kleinste ausreichende Flotte spart Vorab in diesem Raster beim Rahmen 2 Fahrzeuge je Brücke, beim Straddle 1.
 
 **Größeres Auftragsfenster statt Vorab?** Ein größeres Fenster bestellt Container früher und hält nach der Regel des Modells Fahrzeuge und Plätze früher belegt (nicht gemessen). Ohne Vorab, 4 Fahrzeuge
 je Brücke, 4 Plätze, ohne Stillstände (Mittel der beendeten Läufe, in Klammern die verklemmten von 50):
@@ -113,7 +114,7 @@ Läufe mit Fenster 4 ein Lauf verklemmt, auch nicht mit Vorlauf 16 und Reserve 0
 | Straddle | 34,1 / 33,9 / 32,5 | 35,3 / 34,1 / 32,5 |
 
 Reserve 2 kostet in allen 32 Einstellungen mit Vorlauf 4 oder 8 und 4 Plätzen Umschlag, im Mittel 6,9 %. Bei 4 und 8 Plätzen und Fenster 4 verklemmt kein Lauf ohne Reserve; bei 8 Plätzen kostet Reserve 2 kaum Umschlag (im Mittel 0,1 %).
-Bei 1 oder 2 Plätzen verklemmen Läufe ohne Reserve; Reserve 1 oder 2 verhindert das (nächster Abschnitt).
+Bei 1 oder 2 Plätzen verklemmen Läufe ohne Reserve; mit Reserve 1 oder 2 war in den vorgerechneten Läufen keiner verklemmt, und ist die Reserve mindestens so groß wie die Plätze, startet nach der Regel kein Vorab-Auftrag (nächster Abschnitt).
 
 **Bei 2 und 1 Übergabeplatz je Block** (die Demo bietet beide an; dieselbe Messung, Reserve 0, Auftragsfenster 4). Zwei Zahlen: ohne / mit Stillständen. Ein Stern: In mindestens
 einem der beiden Läufe ist ein Lauf verklemmt; der Gewinn gilt nur für die Zufalls-Seeds, in denen beide durchkamen, und zählt nie als deutlich.
@@ -149,8 +150,8 @@ einem der beiden Läufe ist ein Lauf verklemmt; der Gewinn gilt nur für die Zuf
 * **Bei 1 Platz** ist der Gewinn klein: bester Vorlauf ist 1 (in 15 von 16 Einstellungen) oder 2 (in 1), im Mittel +4,6 %, am wenigsten +1,9 %, am meisten +13,0 %; deutlich besser ist er in 12 von 16
   (zwei Einstellungen liegen unter 2 %, zwei haben verklemmte Läufe). Vorlauf 16 liegt in 13 von 16 Einstellungen unter dem Umschlag ohne Vorab, in 7 davon deutlich. Nach der Regel des Modells hält
   ein vorab ausgelagerter Container den einzigen Platz, bis sein Fahrzeug da ist; wie stark das wirkt, ist nicht gemessen.
-* **Verklemmte Läufe** gibt es in den vorgerechneten Läufen nur beim Straddle mit 2 Fahrzeugen je Brücke, Reserve 0 und Vorlauf 1 bis 16: bei 1 Platz in 86 von 500 Läufen, bei 2 Plätzen in 9 von 500. Ohne Vorab,
-  beim Rahmen, beim ATT ohne Rahmen und beim Straddle mit 3, 4 oder 6 Fahrzeugen ist kein Lauf verklemmt, ebenso in keinem Lauf mit Reserve 1 oder 2.
+* **Verklemmte Läufe** gibt es mit Auftragsfenster 4 in den vorgerechneten Läufen nur beim Straddle mit 2 Fahrzeugen je Brücke, Reserve 0 und Vorlauf 1 bis 16: bei 1 Platz in 86 von 500 Läufen, bei 2 Plätzen in 9 von 500. Ohne Vorab,
+  beim Rahmen, beim ATT ohne Rahmen und beim Straddle mit 3, 4 oder 6 Fahrzeugen ist mit Fenster 4 kein Lauf verklemmt, ebenso in keinem Lauf mit Reserve 1 oder 2 (12 800 vorgerechnete Läufe mit Vorlauf 4 und 8). Bei größerem Fenster ohne Vorab verklemmen auch Rahmen und Straddle mit mehr Fahrzeugen (siehe „Größeres Auftragsfenster statt Vorab?“).
 * **Reserve schützt hier, indem sie Vorab abschwächt:** Ist die Reserve mindestens so groß wie die Zahl der Plätze (1 und 2 bei 1 Platz, 2 bei 2 Plätzen), startet nach der Regel kein Vorab-Auftrag; der Umschlag liegt dann
   in allen 96 Einstellungen mit Vorlauf 4 oder 8 zwischen −0,4 % und +1,1 % des Umschlags ohne Vorab. Bei 2 Plätzen und Reserve 1 bleibt Vorab deutlich besser als ohne (in allen 32 Einstellungen mit Vorlauf 4 oder 8,
   zwischen +6,0 % und +23,4 %).
@@ -161,14 +162,15 @@ einem der beiden Läufe ist ein Lauf verklemmt; der Gewinn gilt nur für die Zuf
 |---|---|
 | Tabelle Umschlag und Gewinn | `test_tabelle_gewinn`, `test_in_allen_einstellungen_deutlich` |
 | Gewinn größer bei wenig Fahrzeugen | `test_viel_fahrzeuge_wenig_gewinn` |
-| Bauarten ohne Vorab | `test_bauarten_ohne_vorab` |
-| Anteil an der Brückengrenze, Vorlauf 16 gegen 8 | `test_anteil_an_der_brueckengrenze`, `test_vorlauf_16_bringt_nicht_mehr_als_8` |
+| Bauarten ohne Vorab | `test_bauarten_ohne_vorab`, `test_bauarten_ohne_vorab_abweichung_bei_wenig_fahrzeugen` |
+| Anteil an der Brückengrenze, Vorlauf 16 gegen 8, Belegung der Plätze | `test_anteil_an_der_brueckengrenze`, `test_vorlauf_16_bringt_nicht_mehr_als_8`, `test_belegung_bei_vier_plaetzen_in_allen_laeufen` |
 | Was sich am Block ändert | `test_am_block` |
-| Fahrzeuge sparen | `test_fahrzeuge_sparen` |
-| Auftragsfenster | `test_fenster`, `test_kein_lauf_mit_fenster_4_verklemmt` |
-| Reserve, Verklemmung bei 1 Platz | `test_reserve`, `test_verklemmung_bei_einem_platz` |
+| Fahrzeuge sparen | `test_fahrzeuge_sparen`, `test_fahrzeuge_sparen_eingeschraenkt` |
+| Auftragsfenster | `test_fenster`, `test_kein_lauf_mit_fenster_4_verklemmt`, `test_groessere_fenster_verklemmen_auch_rahmen_und_mehr_fahrzeuge` |
+| Reserve, Verklemmung bei 1 Platz | `test_reserve`, `test_verklemmung_bei_einem_platz`, `test_reserve_ohne_verklemmung_in_den_vorgerechneten_laeufen` |
 | Bei 1 und 2 Plätzen: Tabellen, Gewinn, verklemmte Läufe, Reserve | `test_wenig_plaetze_tabellen`, `test_wenig_plaetze_befunde`, `test_wenig_plaetze_verklemmung_und_reserve` |
 | Texte der Schnellstart-Knöpfe | `test_preset_hilfen` |
+| Eingeschränkte Sätze in README und App | `test_eingeschraenkte_texte_in_readme_und_app` |
 
 Die Tests lesen die vorgerechneten Werte (`precomputed.json`); `tests/test_precomputed.py` rechnet eine Auswahl davon neu und vergleicht.
 
@@ -189,8 +191,8 @@ Die Tests lesen die vorgerechneten Werte (`precomputed.json`); `tests/test_preco
 ## Verifikation
 
 * **Gleich dem Kern bei h = 0:** Mit Vorlauf 0 entstehen dieselben Protokollsätze wie im Kern (`tests/test_auswertung.py`, `tests/test_kern_vorab.py`).
-* **Protokollprüfer** (`tk_pruefer.py`): liest nur das Ablaufprotokoll; ohne Befund für beide Bauarten und jeden Vorlauf
-  (`tests/test_protokoll_und_draufsicht.py`).
+* **Protokollprüfer** (`tk_pruefer.py`): liest nur das Ablaufprotokoll; ohne Befund in den geprüften Läufen (beide Bauarten, Vorlauf 0, 1, 2, 4, 8 und 16; ein Zufalls-Seed, 3 Fahrzeuge je Brücke, 4 Plätze, mit Stillständen, 220 Container;
+  `tests/test_protokoll_und_draufsicht.py`).
 * **Orakel** (`tests/test_oracle_kai_vorab.py`): Fahrzeiten; ein Handfall (eine Brücke, ein Fahrzeug) für die Zeitpunkte mit und ohne Vorab; die Vorab-Regeln
   (Vorlauf, Vorrang, Reserve, Belegung, jeder Container einmal aus- und einmal aufgenommen) am Protokoll; die Kennzahlen auf einem zweiten Rechenweg.
 * **Zweite Umsetzung:** Vor der Übernahme wurde der Baustein mit einer zweiten, nur nach der Beschreibung gebauten Umsetzung verglichen (600 Läufe mit
@@ -248,7 +250,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Die Werte neu vorrechnen (auf dem Entwicklungsrechner rund 10 Minuten mit 8 Prozessen): `python generate_precomputed.py 8`.
+Die Werte neu vorrechnen (auf dem Entwicklungsrechner rund 10 Minuten mit 8 Prozessen, gemessen beim Bau; auf einem anderen oder ausgelasteten Rechner deutlich länger): `python generate_precomputed.py 8`.
 
 ## Tests ausführen
 

@@ -81,7 +81,7 @@ Drei Brücken **laden** ein Schiff, je Brücke 500 Container. Eine Brücke brauc
 **Übergabe** an Land. Das Lager hat sechs Blöcke mit je einem **Stapelkran**; jeder Container hat einen zufällig gezogenen Platz in einem Block.
 Alle Fahrzeuge bilden einen gemeinsamen Pool. Wird eines frei, bekommt es die Brücke mit den wenigsten Containern unterwegs (Regel aus dem ersten Stück) und
 fährt leer zum Block des nächsten Containers dieser Brücke. Der Kran stellt den Container auf einen der **Übergabeplätze** des Blocks, das Fahrzeug nimmt
-ihn dort auf und bringt ihn zur Brücke. Beim Laden darf eine Brücke höchstens vier Container voraus bestellt haben (**Auftragsfenster**).
+ihn dort auf und bringt ihn zur Brücke. Beim Laden darf eine Brücke höchstens vier Container voraus einem Fahrzeug zugeteilt haben (**Auftragsfenster**); Vorab-Aufträge des Krans kommen darüber hinaus.
 
 **Die drei Bauarten** unterscheiden sich darin, wo der Container abgesetzt wird:
 
@@ -126,7 +126,7 @@ with st.sidebar:
                                    help="Plätze je Block, die ein Auftrag ohne Fahrzeug freilassen muss. Ist r mindestens so groß wie die Zahl der Plätze, startet kein Vorab-Auftrag. "
                                         "Vorgerechnet nur bei Vorlauf 4 und 8.")
         fenster = st.select_slider("Auftragsfenster", C.FENSTER, key="fenster", format_func=C.FENSTER_NAME.get,
-                                   help="Wie viele Container eine Brücke höchstens voraus bestellt haben darf. Größer als 4 kann den Lauf verklemmen; "
+                                   help="Wie viele Container eine Brücke höchstens voraus einem Fahrzeug zugeteilt haben darf (Vorab-Aufträge des Krans kommen darüber hinaus). Größer als 4 kann den Lauf verklemmen; "
                                         "vorgerechnet nur ohne Vorab und mit 4 Plätzen.")
     st.markdown("**Containerliste dieses Laufs**")
     seed = st.number_input("Zufalls-Seed", *bounds("seed"), key="seed", step=1)
@@ -269,7 +269,7 @@ _steckt = [t for t in _steckt if t[3]]
 if _steckt:
     st.warning("**Bei %s je Block verklemmen in den vorgerechneten Läufen (Reserve 0, Auftragsfenster 4) einige Läufe:** %s. Die Mittel unten sind dann "
                "nur Mittel der Läufe, die durchkamen; Gewinne mit Stern vergleichen nur die Zufalls-Seeds, in denen beide Läufe durchkamen, und zählen nie als deutlich. "
-               "Reserve 1 oder 2 verhindert die Verklemmung (Abschnitt „Muss man Plätze freihalten?“)."
+               "Mit Reserve 1 oder 2 war in den vorgerechneten Läufen keiner verklemmt; ist die Reserve mindestens so groß wie die Plätze, startet kein Vorab-Auftrag (Abschnitt „Muss man Plätze freihalten?“)."
                % (ev.plaetze_text(int(plaetze), dativ=True), "; ".join("%s, %d Fahrzeuge, Vorlauf %d: %d von %d Läufen" % (C.BAUART_KURZ[bt], f, h, z, len(C.MESS_SEEDS)) for bt, f, h, z in _steckt)))
 
 # --- Experiment 1 --------------------------------------------------------------------------------------------------------------------------
@@ -383,7 +383,7 @@ for k, liste in summe.items():
     je5[k] = (ev.mittel([m for m, _ in liste]) if all(m is not None for m, _ in liste) else None, sum(z for _, z in liste))
 art, text = ev.verdict_reserve(je5, n)
 getattr(st, art)(text)
-st.caption("Bei 1 oder 2 Plätzen je Block verklemmt ohne Reserve nur der Straddle Carrier mit 2 Fahrzeugen je Brücke (links wählbar). Ist die Reserve mindestens so groß "
+st.caption("Bei 1 oder 2 Plätzen je Block verklemmt in den vorgerechneten Läufen (Auftragsfenster 4) ohne Reserve nur der Straddle Carrier mit 2 Fahrzeugen je Brücke (links wählbar). Ist die Reserve mindestens so groß "
            "wie die Plätze, startet kein Vorab-Auftrag, der Umschlag liegt dann nahe dem ohne Vorab; Einzelheiten in der README.")
 
 st.markdown("---")

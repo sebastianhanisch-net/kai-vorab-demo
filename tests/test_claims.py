@@ -99,14 +99,36 @@ def test_fahrzeuge_sparen(d):
     ohne = {b: min(fz for fz in C.FLOTTEN if m(d, b, fz, 0) >= C.FAHRZEUGE_GLEICH * m(d, b, 6, 0)) for b in C.VORAB_BAUARTEN}
     assert ohne == {an.RAHMEN: 4, an.STRADDLE: 3}
     assert "Ohne Vorab genügen dafür schon 4 Fahrzeuge je Brücke beim Rahmen und 3 beim Straddle" in README
-    assert "spart Vorab beim Rahmen 2 Fahrzeuge je Brücke, beim Straddle 1" in README
+    assert "spart Vorab in diesem Raster beim Rahmen 2 Fahrzeuge je Brücke, beim Straddle 1" in README
+
+
+def test_fahrzeuge_sparen_eingeschraenkt(d):
+    """Die Einschränkungen im Satz stehen in der README und stimmen: Raster 2/3/4/6, Schwelle eine Setzung, Straddle mit 3 Fahrzeugen knapp darüber."""
+    assert C.FLOTTEN == (2, 3, 4, 6) and C.FAHRZEUGE_GLEICH == 0.99
+    anteil = 100 * m(d, an.STRADDLE, 3, 0) / m(d, an.STRADDLE, 6, 0)
+    assert 99 <= anteil < 99.5 and ev.komma(anteil) == "99,1"
+    assert "die Schwelle ist eine Setzung, verglichen sind nur die Flotten 2, 3, 4 und 6" in README
+    assert "(dort mit 99,1 % knapp über der Schwelle)" in README
 
 
 def test_bauarten_ohne_vorab(d):
     for fz, text in ((4, "28,9 / 28,5 / 28,5"), (6, "28,9 / 28,5 / 28,5")):
         zahlen = " / ".join(ev.komma(m(d, b, fz, 0)) for b in C.BAUARTEN)
         assert zahlen == text
+    assert "Ohne Vorab liegen die Bauarten bei 4 und 6 Fahrzeugen je Brücke und 4 Plätzen nah beieinander" in README
     assert "mit 4 und mit 6 Fahrzeugen je Brücke 28,9 / 28,5 / 28,5" in README
+
+
+def test_bauarten_ohne_vorab_abweichung_bei_wenig_fahrzeugen(d):
+    """Bei 4 und 6 Fahrzeugen liegen Straddle und ATT 1,5 bis 1,7 % unter dem Rahmen; bei 2 und 3 Fahrzeugen liegt der Straddle 6 bis 8 % darüber
+    (4 Plätze, ohne und mit Stillstände)."""
+    unter = [100 * (1 - m(d, b, fz, 0, s) / m(d, an.RAHMEN, fz, 0, s)) for b in (an.STRADDLE, an.ATT) for fz in (4, 6) for s in BEIDE]
+    assert 1.45 <= min(unter) and max(unter) < 1.75, unter
+    assert (ev.komma(min(unter)), ev.komma(max(unter))) == ("1,5", "1,7")
+    ueber = [100 * (m(d, an.STRADDLE, fz, 0, s) / m(d, an.RAHMEN, fz, 0, s) - 1) for fz in (2, 3) for s in BEIDE]
+    assert 6 <= min(ueber) and max(ueber) < 8, ueber
+    assert "Straddle und ATT liegen dabei 1,5 bis 1,7 % unter dem Rahmen (ohne und mit Stillstände)" in README
+    assert "Bei 2 und 3 Fahrzeugen je Brücke liegt der Straddle 6 bis 8 % über dem Rahmen" in README
 
 
 def test_fenster(d):
@@ -129,6 +151,42 @@ def test_kein_lauf_mit_fenster_4_verklemmt(d):
     # und die Reserve ändert daran nichts: ohne Reserve laufen alle durch
     assert all(ev.verklemmt(ev.werte(d, b, f, p, s, h, 0)) == 0 for b in C.VORAB_BAUARTEN for f in C.FLOTTEN for p in P48 for s in BEIDE
                for h in C.VORLAEUFE)
+
+
+def test_groessere_fenster_verklemmen_auch_rahmen_und_mehr_fahrzeuge(d):
+    """Die Einschränkung im Satz „Verklemmte Läufe“: Nur mit Fenster 4 gilt „nur der Straddle mit 2 Fahrzeugen“; ohne Vorab verklemmt bei größerem Fenster mehr."""
+    mit_fenster_4 = {(b, f) for b in C.VORAB_BAUARTEN for f in C.FLOTTEN for p in P12 for s in BEIDE for h in C.VORLAEUFE
+                     if ev.verklemmt(ev.werte(d, b, f, p, s, h, 0)) > 0}
+    assert mit_fenster_4 == {(an.STRADDLE, 2)}
+    groesser = {(b, f) for b in C.VORAB_BAUARTEN for f in C.FLOTTEN for w in C.FENSTER_GROESSER for s in BEIDE
+                if ev.verklemmt(ev.werte(d, b, f, C.PLAETZE_FENSTER, s, 0, 0, w)) > 0}
+    assert (an.RAHMEN, 4) in groesser and (an.RAHMEN, 6) in groesser
+    assert {(an.STRADDLE, 3), (an.STRADDLE, 4), (an.STRADDLE, 6)} <= groesser
+    assert "Verklemmte Läufe** gibt es mit Auftragsfenster 4 in den vorgerechneten Läufen nur beim Straddle" in README
+    assert "Bei größerem Fenster ohne Vorab verklemmen auch Rahmen und Straddle mit mehr Fahrzeugen" in README
+
+
+def test_reserve_ohne_verklemmung_in_den_vorgerechneten_laeufen(d):
+    """Reserve 1 oder 2 (Vorlauf 4 und 8, alle Plätze, Fenster 4): in keinem der vorgerechneten Läufe verklemmt; mehr behauptet der Text nicht."""
+    gewaehlt = [v["ganz"] for k, v in d["laeufe"].items() if int(k.split("|")[6]) > 0]
+    assert sum(len(v) for v in gewaehlt) == 12_800
+    assert sum(ev.verklemmt(v) for v in gewaehlt) == 0
+    assert {k.split("|")[4] for k, v in d["laeufe"].items() if int(k.split("|")[6]) > 0} == {C.FENSTER_STANDARD}
+    assert "(12 800 vorgerechnete Läufe mit Vorlauf 4 und 8)" in README
+    assert "mit Reserve 1 oder 2 war in den vorgerechneten Läufen keiner verklemmt" in README
+    assert "verhindert" not in README
+    # Reserve mindestens so groß wie die Plätze: Vorab-Aufträge starten nach der Regel nicht (zu sehen am Umschlag: nahe dem ohne Vorab, siehe unten)
+    assert "startet nach der Regel kein Vorab-Auftrag" in README
+
+
+def test_belegung_bei_vier_plaetzen_in_allen_laeufen(d):
+    """Bei 4 Plätzen und Vorlauf 4 oder mehr ist die größte Belegung in jedem vorgerechneten Lauf 4 (alle Fahrzeugzahlen, beide Bauarten, mit und ohne Stillstände)."""
+    belegt = [x for b in C.VORAB_BAUARTEN for f in C.FLOTTEN for s in BEIDE for h in C.VORLAEUFE if h >= 4
+              for x in ev.werte(d, b, f, 4, s, h, 0, C.FENSTER_STANDARD, "belegt")]
+    assert len(belegt) == 2 * 4 * 2 * 3 * len(C.MESS_SEEDS) == 2400
+    assert all(x == 4 for x in belegt)
+    assert "in allen vorgerechneten Läufen 4 von 4 (alle Fahrzeugzahlen, beide Bauarten, ohne und mit Stillstände" in README
+    assert "Ob die Plätze das Abflachen verursachen, ist nicht untersucht" in README
 
 
 def test_reserve(d):
@@ -189,6 +247,19 @@ def test_verklemmung_bei_einem_platz():
     assert ev.einzellauf(a, 9031, 4, 0).verklemmt
     assert not ev.einzellauf(a, 9031, 4, 1).verklemmt and not ev.einzellauf(a, 9031, 0, 0).verklemmt
     assert "Straddle, 2 Fahrzeuge je Brücke, 1 Platz, Vorlauf 4, Zufalls-Seed 9031" in README
+
+
+def test_eingeschraenkte_texte_in_readme_und_app():
+    """Die nach der unabhängigen Prüfung eingeschränkten Sätze stehen in README und App; die alten, zu starken Fassungen nicht mehr."""
+    app = " ".join((Path(__file__).resolve().parent.parent / "app.py").read_text(encoding="utf-8").split())
+    assert "höchstens 4 Container voraus einem Fahrzeug zugeteilt haben (Auftragsfenster); Vorab-Aufträge des Krans kommen darüber hinaus" in README
+    assert "höchstens vier Container voraus einem Fahrzeug zugeteilt haben (**Auftragsfenster**); Vorab-Aufträge des Krans kommen darüber hinaus" in app
+    assert "voraus bestellt haben" not in README and "voraus bestellt haben" not in app
+    assert "verhindert" not in app
+    assert "Mit Reserve 1 oder 2 war in den vorgerechneten Läufen keiner verklemmt" in app
+    assert "verklemmt in den vorgerechneten Läufen (Auftragsfenster 4) ohne Reserve nur der Straddle Carrier mit 2 Fahrzeugen je Brücke" in app
+    assert "rund 10 Minuten mit 8 Prozessen, gemessen beim Bau; auf einem anderen oder ausgelasteten Rechner deutlich länger" in README
+    assert "ohne Befund in den geprüften Läufen (beide Bauarten, Vorlauf 0, 1, 2, 4, 8 und 16; ein Zufalls-Seed, 3 Fahrzeuge je Brücke, 4 Plätze, mit Stillständen, 220 Container" in README
 
 
 # ------------------------------------------------------------------ 1 und 2 Plätze
