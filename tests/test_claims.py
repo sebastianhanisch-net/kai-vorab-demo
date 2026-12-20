@@ -102,6 +102,16 @@ def test_fahrzeuge_sparen(d):
     assert "spart Vorab in diesem Raster beim Rahmen 2 Fahrzeuge je Brücke, beim Straddle 1" in README
 
 
+def test_fahrzeuge_sparen_in_allen_vier_gruppen(d):
+    """Das Sparen (2 Fahrzeuge je Brücke mit Vorab reichen, ohne Vorab nicht) gilt je Bauart und Platzzahl 4 und 8, ohne und mit Stillständen."""
+    for bauart in C.VORAB_BAUARTEN:
+        for plaetze in P48:
+            for still in BEIDE:
+                ziel = m(d, bauart, 6, 0, still, plaetze=plaetze)
+                assert any(m(d, bauart, 2, h, still, plaetze=plaetze) >= C.FAHRZEUGE_GLEICH * ziel for h in C.VORLAEUFE[1:]), (bauart, plaetze, still)
+                assert m(d, bauart, 2, 0, still, plaetze=plaetze) < C.FAHRZEUGE_GLEICH * ziel, (bauart, plaetze, still)
+
+
 def test_fahrzeuge_sparen_eingeschraenkt(d):
     """Die Einschränkungen im Satz stehen in der README und stimmen: Raster 2/3/4/6, Schwelle eine Setzung, Straddle mit 3 Fahrzeugen knapp darüber."""
     assert C.FLOTTEN == (2, 3, 4, 6) and C.FAHRZEUGE_GLEICH == 0.99
@@ -258,7 +268,7 @@ def test_eingeschraenkte_texte_in_readme_und_app():
     assert "verhindert" not in app
     assert "Mit Reserve 1 oder 2 war in den vorgerechneten Läufen keiner verklemmt" in app
     assert "verklemmt in den vorgerechneten Läufen (Auftragsfenster 4) ohne Reserve nur der Straddle Carrier mit 2 Fahrzeugen je Brücke" in app
-    assert "rund 10 Minuten mit 8 Prozessen, gemessen beim Bau; auf einem anderen oder ausgelasteten Rechner deutlich länger" in README
+    assert "36 000 Läufe; die Dauer hängt stark von Rechner und Auslastung ab und ist hier nicht angegeben" in README
     assert "ohne Befund in den geprüften Läufen (beide Bauarten, Vorlauf 0, 1, 2, 4, 8 und 16; ein Zufalls-Seed, 3 Fahrzeuge je Brücke, 4 Plätze, mit Stillständen, 220 Container" in README
 
 

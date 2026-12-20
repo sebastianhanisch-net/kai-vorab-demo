@@ -103,7 +103,7 @@ je Brücke, 4 Plätze, ohne Stillstände (Mittel der beendeten Läufe, in Klamme
 | Rahmen | 28,9 | 28,9 (17) | 28,9 (26) | 29,1 (32) |
 | Straddle | 28,5 | – (50) | – (50) | – (50) |
 
-Ein größeres Fenster bringt beim Rahmen kaum etwas (beim Straddle ist kein Lauf beendet) und verklemmt das Modell oft; mit Vorlauf 4 und Fenster 4 dagegen 34,3 und 34,1. Dagegen ist bei 4 und 8 Plätzen in keinem der 16 800 vorgerechneten
+Ein größeres Fenster bringt beim Rahmen kaum etwas (die Mittel beruhen nur auf den durchgekommenen Läufen; beim Straddle ist kein Lauf beendet) und verklemmt das Modell oft; mit Vorlauf 4 und Fenster 4 dagegen 34,3 und 34,1. Dagegen ist bei 4 und 8 Plätzen in keinem der 16 800 vorgerechneten
 Läufe mit Fenster 4 ein Lauf verklemmt, auch nicht mit Vorlauf 16 und Reserve 0; bei 1 und 2 Plätzen schon (nach der Reserve).
 
 **Kostet Reserve etwas?** Umschlag ohne Stillstände, 4 Fahrzeuge je Brücke, 4 Plätze, Reserve 0 / 1 / 2:
@@ -250,7 +250,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Die Werte neu vorrechnen (auf dem Entwicklungsrechner rund 10 Minuten mit 8 Prozessen, gemessen beim Bau; auf einem anderen oder ausgelasteten Rechner deutlich länger): `python generate_precomputed.py 8`.
+Die Werte neu vorrechnen (36 000 Läufe; die Dauer hängt stark von Rechner und Auslastung ab und ist hier nicht angegeben): `python generate_precomputed.py 8`.
 
 ## Tests ausführen
 
