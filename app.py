@@ -74,6 +74,17 @@ Voraus. Alle Anlagenwerte sind **angenommen**; das Modell ist **nicht validiert*
 """ % (STUECK_1, STUECK_2)
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vorab-auslagern-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Beim Laden eines Schiffs holt ein Stapelkran jeden Container aus dem Lager und stellt ihn für ein Fahrzeug bereit. Fängt er damit erst an, wenn ein Fahrzeug bestellt ist, steht das Fahrzeug oft herum und wartet. Beim **Vorab-Auslagern** holt der Kran die nächsten Container schon früher und stellt sie auf die Übergabeplätze. Wie weit er im Voraus arbeitet, heißt **Vorlauf**. Jeder früh geholte Container belegt aber einen Platz, bis sein Fahrzeug da ist. Und ein immer größerer Vorlauf bringt nicht immer mehr. Die Demo vergleicht verschiedene Vorläufe und zeigt, was sie an Tempo am Schiff bringen. Alle Anlagenwerte sind ausgedacht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/vorab-auslagern-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Anlage", expanded=True):
     st.markdown(
         """
