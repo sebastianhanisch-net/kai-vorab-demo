@@ -93,6 +93,8 @@ Drei Brücken **laden** ein Schiff, je Brücke 500 Container. Eine Brücke brauc
 Alle Fahrzeuge bilden einen gemeinsamen Pool. Wird eines frei, bekommt es die Brücke mit den wenigsten Containern unterwegs (Regel aus dem ersten Stück) und
 fährt leer zum Block des nächsten Containers dieser Brücke. Der Kran stellt den Container auf einen der **Übergabeplätze** des Blocks, das Fahrzeug nimmt
 ihn dort auf und bringt ihn zur Brücke. Beim Laden darf eine Brücke höchstens vier Container voraus einem Fahrzeug zugeteilt haben (**Auftragsfenster**); Vorab-Aufträge des Krans kommen darüber hinaus.
+Die Vier ist die Voreinstellung; unter „Mehr“ sind auch 6, 8 oder ohne Fenster wählbar. Mit Fenster 4 haben je Brücke höchstens vier Fahrzeuge gleichzeitig einen
+Auftrag: Bei sechs Fahrzeugen je Brücke sind höchstens 12 der 18 Fahrzeuge beschäftigt.
 
 **Die drei Bauarten** unterscheiden sich darin, wo der Container abgesetzt wird:
 
@@ -445,6 +447,9 @@ with st.expander("📐 Modellbeschreibung (Skizze)"):
         r"""
 Dies ist eine Skizze; sie nennt die wesentlichen Werte, nicht jede Ablaufregel. Zeit läuft ereignisgesteuert in ganzen Millisekunden. Anlage, Fahrzeiten,
 Brücke, Block und Stapelkran sind die des ersten Stücks mit dessen Standardwerten.
+
+**Zeiten an der Brücke:** je Container 10 s fest plus eine lognormalverteilte Zeit (Mittel 50 s, Variationskoeffizient 0,4) auf der Schiffsseite und 30 s Übergabe; mit Stillständen
+zusätzlich bei 1 % der Container eine exponentialverteilte Zeit mit Mittel 330 s.
 
 **Maß:** Mit $T_b$ als Zeitpunkt, zu dem Brücke $b$ ihren 500. Container fertig hat, ist der Umschlag je Brückenstunde
 

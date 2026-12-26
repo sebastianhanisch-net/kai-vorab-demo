@@ -21,8 +21,13 @@ Die Demo zeigt, wie viel das im Modell bringt, wo es aufhört und was es kostet,
 ## Modell
 
 Drei Brücken, sechs Blöcke mit je einem Stapelkran, je Brücke 500 Container, ein gemeinsamer Pool von Fahrzeugen; nur Laden. Anlage, Zeiten und Abläufe
-sind die des ersten Stücks mit dessen Standardwerten (Übergabeplätze je Block: 4 oder 8). Fahrzeuge werden nach der Zählregel zugeteilt (Brücke mit den wenigsten Containern unterwegs).
+sind die des ersten Stücks mit dessen Standardwerten; die Zahl der Übergabeplätze je Block ist wählbar (1, 2, 4 oder 8). Fahrzeuge werden nach der Zählregel zugeteilt (Brücke mit den wenigsten Containern unterwegs).
 Beim Laden darf eine Brücke höchstens 4 Container voraus einem Fahrzeug zugeteilt haben (Auftragsfenster); Vorab-Aufträge des Krans kommen darüber hinaus.
+Die 4 ist die Voreinstellung; in der App sind unter „Mehr“ auch 6, 8 oder ohne Fenster wählbar.
+Mit Fenster 4 haben je Brücke höchstens 4 Fahrzeuge gleichzeitig einen Auftrag: Bei 6 Fahrzeugen je Brücke sind höchstens 12 der 18 Fahrzeuge beschäftigt.
+
+**Zeiten an der Brücke:** Je Container eine Zeit auf der Schiffsseite (10 s fest plus eine lognormalverteilte Zeit mit Mittel 50 s und Variationskoeffizient 0,4) und 30 s Übergabe
+an Land. Mit Brückenstillständen steht die Brücke bei 1 % der Container zusätzlich, exponentialverteilt mit Mittel 330 s. Alle Werte sind angenommen.
 
 | Bauart | Übergabe am Block | Vorab möglich? |
 |---|---|---|
