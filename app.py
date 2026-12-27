@@ -442,7 +442,25 @@ st.markdown(
 
 st.markdown("---")
 
-with st.expander("📐 Modellbeschreibung (Skizze)"):
+with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vorab-auslagern-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Brücken, die Container laden, ein Stapelkran je Lagerblock und ein gemeinsamer Pool von Fahrzeugen. Gesucht ist, wie sich der Umschlag je Brückenstunde mit dem Vorlauf ändert.
+
+| Symbol | Bedeutung |
+|---|---|
+| $U$ | Umschlag je Brückenstunde: 500 Container geteilt durch die Stunden, bis die letzte Brücke fertig ist |
+| $b$, $T_b$ | eine Brücke bzw. der Zeitpunkt, zu dem Brücke $b$ ihren 500. Container fertig hat |
+| $3600\,\text{s}$ | eine Stunde in Sekunden |
+| $h$ | Vorlauf: Zahl der noch nicht zugeteilten Container je Brücke, für die schon ein Kranauftrag besteht |
+| $z_b$ | Zahl der Container von Brücke $b$, denen schon ein Fahrzeug zugeteilt ist |
+| $r$ | Reserve: ein Auftrag ohne Fahrzeug beginnt nur, wenn mehr als $r$ Übergabeplätze des Blocks frei sind |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/vorab-auslagern-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 Dies ist eine Skizze; sie nennt die wesentlichen Werte, nicht jede Ablaufregel. Zeit läuft ereignisgesteuert in ganzen Millisekunden. Anlage, Fahrzeiten,
